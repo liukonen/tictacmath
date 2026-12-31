@@ -29,3 +29,31 @@ Tic Tac Math was created by [Luke Liukonen](https://liukonen.dev). The project i
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+## 🧪 Testing
+
+Tic Tac Math is covered by end-to-end tests using [Playwright](https://playwright.dev/). The tests load the site from the `docs/` folder (served by a local static server) and exercise the full game: page load, equations, settings, gameplay, scoring, reset, and win/tie conditions.
+
+### Run the tests locally
+
+```bash
+npm install            # install Playwright and browsers (first time only)
+npx playwright install chromium   # install the Chromium browser
+npm test               # run all tests (headless, on Desktop Chrome and mobile Chrome)
+npm run test:headed    # run with a visible browser window
+npm run test:ui        # run with the Playwright UI mode
+npm run test:report    # show the HTML test report after a run
+```
+
+### What the tests cover
+
+| Test suite | Coverage |
+|------------|----------|
+| `game.spec.js` | Page load, equation rendering, numeric keypad modal (correct/wrong/cancel/clear/delete), keyboard input (digits, Backspace, Enter, Escape), keypad button clicks |
+| `settings.spec.js` | Math type, complexity, agent selection changes; persistence via localStorage across reloads; settings changes resetting the board; reset button behavior; info modal open/close |
+| `win-conditions.spec.js` | Deterministic win test (player completes diagonal) and tie test (board fills with no winner) using a stubbed `Math.random()` so the agent always picks the lowest empty cell |
+
+### CI
+
+A GitHub Actions workflow (`.github/workflows/playwright.yml`) runs the full test suite on every push and pull request against `master`/`main`. It installs dependencies, installs Chromium with system dependencies, runs `npm test`, and uploads the Playwright HTML report as an artifact on failure.
+
