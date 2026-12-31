@@ -329,6 +329,10 @@ class GameController {
     this.inputBuffer = '0';
     this.initializeEventListeners();
     this.ui.render();
+    // Sync configuration controls with saved state (localStorage)
+    document.getElementById('mathTypeSelect').value = this.gameState.mathType;
+    document.getElementById('complexitySelect').value = String(this.gameState.complexity);
+    document.getElementById('agentSelect').value = this.gameState.agentName;
     // Give agent a moment to load, then speak
     setTimeout(() => {
       if (typeof agentManager !== 'undefined' && agentManager && agentManager.agentReady) {
